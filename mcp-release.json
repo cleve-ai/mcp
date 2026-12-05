@@ -1,5 +1,5 @@
 {
-  "sourceDigest": "2442ed5c8fa17eccd7060017dca5e92ce15149e7080b945f03a93c5d1974a9a5",
+  "sourceDigest": "bf130e428da15c4d267faa6529b81c53a7a3b78428af4acd8cebe8cb7c14ced5",
   "contractDigest": "c63e0d925c1c49a4298f6b9ee423e00aaca5c1ceea683fe2f39ffc50a24bbe1f",
   "files": {
     ".github/workflows/check.yml": "77d0c3a7d3d471fb73a6e15bf3d7fcccaae8be5cab3567295e664811105dc240",
@@ -15,8 +15,8 @@
     "docs/distribution.md": "70d72ea9bf32ca4db6795ebcebb47227d71b0668e1a954ac2c3ed3f937511e3f",
     "docs/smithery.md": "c23a715713349a71d7b62572d95fe9aafdaf498ca3b49d7734e61e05fc75bb71",
     "mcp.json": "0873a3ad7cc4d2dbca817c202faa936074ab796c32d68664a4a0cbb62c3bdd2a",
-    "package.json": "2eb81f6fad283fbd721c9b88b020f9ef79cd3ba5fa5f1cf899d10b9c4d7e9fd5",
-    "plugin.json": "da3a0a1220ce0b24ec9eb0d2f2a1449f90aeaae0469fc18c195de83fb4be9cf5",
+    "package.json": "068be27f78453d4c6801e8c33aab02a10cb499a3d0b805ce7613942dcfc4da6d",
+    "plugin.json": "959acd128cb0b68449d1fb9ecd2703a0b49b0fbf786aa4dbff6c46be97b462ca",
     "scripts/check-distribution.ts": "7e497d805f3cb539a6794305eb4bf922d2a472b24841bf818a15bb9b362acc34",
     "skills/recall/SKILL.md": "4da1ad7662571c6457c51543a66bc5838abe8ae7aa3d1783a961a2daf6d46bd5",
     "skills/save/SKILL.md": "2f0031b53da62045fc5815acb9655c0b35f563febe1eb4ba7fe931a454a428a8",
