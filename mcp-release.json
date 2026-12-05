@@ -1,12 +1,12 @@
 {
-  "sourceDigest": "030cf8747aed6701b7dd61762c82f5f29e348e319039e544b57e89b98abc435d",
-  "contractDigest": "1437b17712b3b7e93534d3e054d5f6cfaf7e3313c0dd655ab4e627c0ec985d70",
+  "sourceDigest": "bf130e428da15c4d267faa6529b81c53a7a3b78428af4acd8cebe8cb7c14ced5",
+  "contractDigest": "c63e0d925c1c49a4298f6b9ee423e00aaca5c1ceea683fe2f39ffc50a24bbe1f",
   "files": {
     ".github/workflows/check.yml": "77d0c3a7d3d471fb73a6e15bf3d7fcccaae8be5cab3567295e664811105dc240",
     ".gitignore": "15874d6bd47addb61d02a1db63b486640ea7b92947888d9d5b30b7e5f8e3be36",
     "LICENSE": "d623b697c532f5c70223f9c22ab3207059e01c16677e0579f9951e26851a9c28",
     "LICENSE-SCOPE.md": "9ab1f993dbb55fca694365ad99baea78f9fac5c0607abffb4c047abf0b69173b",
-    "README.md": "d6311e0b5ea7436c13e346d7674cb19f18a166b1ba55189efbfa1da6c54f4120",
+    "README.md": "279bb5143ffa45b9487cff177b15cf6675d581d91b467d0b3ae67c2c474b36ab",
     "assets/cleve-icon-square-white.png": "231e30cc739fa6eeaf0b7a2e64a6ba1c55c625c8698584a3e3a550285b74d841",
     "assets/cleve-icon-square-white.svg": "6606f0a8dfd058c617680dcd72b56f08a6ae74fe3d01d5b8eafcb6fce447a1b6",
     "assets/cleve-icon-square.svg": "f483485c5340665233e5553b4f16a004ed11e03f889d9e5b6c428942c146ccc7",
@@ -15,8 +15,8 @@
     "docs/distribution.md": "70d72ea9bf32ca4db6795ebcebb47227d71b0668e1a954ac2c3ed3f937511e3f",
     "docs/smithery.md": "c23a715713349a71d7b62572d95fe9aafdaf498ca3b49d7734e61e05fc75bb71",
     "mcp.json": "0873a3ad7cc4d2dbca817c202faa936074ab796c32d68664a4a0cbb62c3bdd2a",
-    "package.json": "2eb81f6fad283fbd721c9b88b020f9ef79cd3ba5fa5f1cf899d10b9c4d7e9fd5",
-    "plugin.json": "da3a0a1220ce0b24ec9eb0d2f2a1449f90aeaae0469fc18c195de83fb4be9cf5",
+    "package.json": "068be27f78453d4c6801e8c33aab02a10cb499a3d0b805ce7613942dcfc4da6d",
+    "plugin.json": "959acd128cb0b68449d1fb9ecd2703a0b49b0fbf786aa4dbff6c46be97b462ca",
     "scripts/check-distribution.ts": "7e497d805f3cb539a6794305eb4bf922d2a472b24841bf818a15bb9b362acc34",
     "skills/recall/SKILL.md": "4da1ad7662571c6457c51543a66bc5838abe8ae7aa3d1783a961a2daf6d46bd5",
     "skills/save/SKILL.md": "2f0031b53da62045fc5815acb9655c0b35f563febe1eb4ba7fe931a454a428a8",
@@ -24,6 +24,6 @@
     "skills/update/SKILL.md": "531e5d7079ce767b6f6202d68d3aaa8b502f0d2b29929b09d5d0cba4e676ba8d",
     "tests/distribution.test.ts": "5624558066997be7cbea7e56a2b497fe7696ba0bc893fa72628e1b6bb3b95044",
     "tests/package.test.ts": "fe717c0c84462ba954ecc959efbf34a4cb574ab85cefec46bed0da153358a53c",
-    "mcp-contract.json": "bb2879204c35f32824ef76f47b639b79425dd84716b5fa381aa1f437cdfb5a4e"
+    "mcp-contract.json": "5bbc2008c1ef18dd3b4fb27c7b2a91cefe327332461440c3f719dd04e694db24"
   }
 }
