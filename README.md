@@ -2,8 +2,6 @@
 
 ![Cleve](assets/cleve-icon-square.svg)
 
-[![Smithery](https://smithery.ai/badge/cleve/cleve)](https://smithery.ai/servers/cleve/cleve)
-
 Bring your Cleve workspace into your AI agent. Find relevant docs and project knowledge, read the source material, and use it as context for your work. Capture ideas and outcomes as new docs, update existing docs, and organize knowledge into folders. When you want to share something publicly, create a summary with a read-only link others can open.
 
 This repository contains Cleve's public integration configuration, reusable agent skills, and branding. It connects to the existing hosted MCP server; it does not contain Cleve's application backend or run another server.
@@ -64,12 +62,6 @@ Invoke skills from the host's picker (names may be namespaced), or ask naturally
 - “Create a public, read-only link to a summary of this conversation. Leave out private details.”
 
 Skills describe workflows; installing or connecting alone does not save, edit, or publish anything. They depend on the Cleve MCP tools exposed by the connected host. A plain MCP connection does not automatically install these skills.
-
-## Smithery
-
-Publish the existing hosted endpoint through Smithery's URL flow. No repository deployment or second server is required. Smithery scans the server's tools and may request OAuth authorization to complete the scan. The skills in this repository are not automatically included in a URL-based MCP listing.
-
-See the [Cleve Smithery listing](https://smithery.ai/servers/cleve/cleve) and [Smithery connection notes](docs/smithery.md). Its hosted endpoint listing is separate from this repository and does not install these skills automatically.
 
 ## Privacy and support
 

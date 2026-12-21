@@ -1,5 +1,5 @@
 {
-  "instructions": "Cleve docs, folders and skills live in workspaces (organizations), and an account can belong to several. Every workspace tool accepts an optional `organization` argument (an org id or exact name). Call cleve_list_orgs first to see the workspaces and which one this client currently targets. If a call fails because no workspace is selected, pass `organization`, or call cleve_switch_org once to save a default for this client. Tools that take a doc ID act on that doc wherever you have access to it, in the workspace it belongs to, so they need no `organization`. cleve_read_note returns the doc's `workspace`: pass it as `organization` to search, list or create related docs beside it. A doc shared with you from a workspace you are not a member of can be read and edited as shared, but that workspace cannot be searched or added to. Every Cleve doc has a URL: https://app.cleve.ai/notes/NOTE_ID. Replace NOTE_ID with the exact doc ID (noteId, id, or _id) returned by a tool or supplied in the active doc context. Public, link-shared, and private docs all use /notes/<noteId>; do not use /share/<noteId> or a cleve.ai/@<handle>/<noteId> personal site address for a doc link. Never invent an ID. In chat replies, use a clickable Markdown link when delivering a created doc or when the user asks to open or link a doc; prefer the url returned by the tool. A doc URL does not grant access or make the doc public: existing sharing permissions still apply. Docs and folders in results carry a `url` that opens them in Cleve. When you point the user to a doc or folder, or answer from one, link it with that url as a normal Markdown link, e.g. [Q3 Plan](https://app.cleve.ai/notes/<id>), so they can open the source. Sharing and publishing are separate: email collaborators and link access control who can view or edit a doc; web publishing lists a readable post on the owner's public Cleve profile; marketplace publishing creates an installable template copy. Use cleve_get_note_sharing to inspect access, invitations, requests and activity. Copying or returning a doc URL never changes access. Restricted link access and unpublishing do not revoke other grants or inherited folder access. For any question about Cleve itself (how to do something in the app, where a setting or button is, whether something is possible, plans and limits, the Mac or phone apps, connecting AI assistants, or why something isn't working), call cleve_read_help before answering: it reads Cleve's own help centre, which is kept up to date with the product. Answer from what it returns, link the page's url, and say you're not sure rather than guessing when no page covers it.",
+  "instructions": "Cleve docs, folders and skills live in workspaces (organizations), and an account can belong to several. Every workspace tool accepts an optional `organization` argument (an org id or exact name). Call cleve_list_orgs first to see the workspaces and which one this client currently targets. If a call fails because no workspace is selected, pass `organization`, or call cleve_switch_org once to save a default for this client. Tools that take a doc ID act on that doc wherever you have access to it, in the workspace it belongs to, so they need no `organization`. cleve_read_note returns the doc's `workspace`: pass it as `organization` to search, list or create related docs beside it. A doc shared with you from a workspace you are not a member of can be read and edited as shared, but that workspace cannot be searched or added to. Every Cleve doc has a URL: https://app.cleve.ai/notes/NOTE_ID. Replace NOTE_ID with the exact doc ID (noteId, id, or _id) returned by a tool or supplied in the active doc context. Public, link-shared, and private docs all use /notes/<noteId>; do not use /share/<noteId> or a cleve.ai/@<handle>/<noteId> personal site address for a doc link. Never invent an ID. In chat replies, use a clickable Markdown link when delivering a created doc or when the user asks to open or link a doc; prefer the url returned by the tool. A doc URL does not grant access or make the doc public: existing sharing permissions still apply. A database is a folder whose docs share properties (Status, Channel, Publish date and so on), shown as a table, a board and a calendar, like a content calendar. cleve_read_database shows one, cleve_create_database makes one, cleve_edit_database changes its properties and views, cleve_add_database_docs adds docs with their values and cleve_set_doc_properties changes values. Use names, not ids, for properties, options and views. Docs and folders in results carry a `url` that opens them in Cleve. When you point the user to a doc or folder, or answer from one, link it with that url as a normal Markdown link, e.g. [Q3 Plan](https://app.cleve.ai/notes/<id>), so they can open the source. Sharing and publishing are separate: email collaborators and link access control who can view or edit a doc; web publishing lists a readable post on the owner's public Cleve profile; marketplace publishing creates an installable template copy. Use cleve_get_note_sharing to inspect access, invitations, requests and activity. Copying or returning a doc URL never changes access. Restricted link access and unpublishing do not revoke other grants or inherited folder access. For any question about Cleve itself (how to do something in the app, where a setting or button is, whether something is possible, plans and limits, the Mac or phone apps, connecting AI assistants, or why something isn't working), call cleve_read_help before answering: it reads Cleve's own help centre, which is kept up to date with the product. Answer from what it returns, link the page's url, and say you're not sure rather than guessing when no page covers it.",
   "tools": [
     {
       "name": "cleve_add_comment",
@@ -54,6 +54,110 @@
       },
       "execution": {
         "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "cleve_add_database_docs",
+      "title": "Add docs to database",
+      "description": "Add docs to a database, each with a title and its property values, like the posts in a content calendar. Write their text afterwards with the tools that edit docs.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "folderId": {
+            "type": "string",
+            "description": "The database's folder ID, or any folder inside it"
+          },
+          "docs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "values": {
+                  "description": "Property values by name. A status left out starts at its first step",
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "value": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "boolean"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "description": "Text, a number, true/false, a list of names (multiSelect, person) or null to clear. Dates are YYYY-MM-DD. Select and status values must be one of the property's options."
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "value"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "title"
+              ]
+            },
+            "description": "The docs to add, up to 50 at a time"
+          },
+          "organization": {
+            "description": "Workspace to act in: an org id or exact name from cleve_list_orgs. Omit to use this client's saved selection, or your only workspace. Tools that take a doc ID always run in that doc's own workspace.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "folderId",
+          "docs"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "data": {}
+        },
+        "required": [
+          "text"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Add docs to database",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "_meta": {
+        "openai/toolInvocation/invoking": "Adding docs…",
+        "openai/toolInvocation/invoked": "Added docs"
       }
     },
     {
@@ -128,6 +232,103 @@
       },
       "execution": {
         "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "cleve_create_database",
+      "title": "Create database",
+      "description": "Make a database: a folder whose docs share properties, shown as a table, a board and a calendar. Turn an existing folder into one (its docs and their values stay) or make a new folder. Choose properties that fit the job, for a content calendar say Status, Channel (select) and Publish date (date). Then add its docs.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "folderId": {
+            "description": "A folder to turn into a database. Its docs and their values stay. Leave out to make a new folder",
+            "type": "string"
+          },
+          "name": {
+            "description": "The new folder's name, when folderId is left out",
+            "type": "string"
+          },
+          "parentId": {
+            "description": "The folder to make the new one in. Leave out for the top level",
+            "type": "string"
+          },
+          "properties": {
+            "description": "The properties its docs share. Leave out for Status and Date",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "description": "Like Channel or Publish date. Not Title: every doc already has a title"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "text",
+                    "number",
+                    "select",
+                    "multiSelect",
+                    "status",
+                    "date",
+                    "person",
+                    "url",
+                    "checkbox"
+                  ],
+                  "description": "select is one choice, multiSelect several, status a list of steps (like Idea, Drafting, Published), person someone in the workspace"
+                },
+                "options": {
+                  "description": "The choices for select, multiSelect and status. A status without them gets Idea, Drafting, Ready and Published",
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "required": {
+                  "description": "Docs without a value show a warning",
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "name",
+                "type"
+              ]
+            }
+          },
+          "organization": {
+            "description": "Workspace to act in: an org id or exact name from cleve_list_orgs. Omit to use this client's saved selection, or your only workspace. Tools that take a doc ID always run in that doc's own workspace.",
+            "type": "string"
+          }
+        },
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "data": {}
+        },
+        "required": [
+          "text"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Create database",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "_meta": {
+        "openai/toolInvocation/invoking": "Making the database…",
+        "openai/toolInvocation/invoked": "Made the database"
       }
     },
     {
@@ -231,6 +432,10 @@
       },
       "execution": {
         "taskSupport": "forbidden"
+      },
+      "_meta": {
+        "openai/toolInvocation/invoking": "Saving to Cleve…",
+        "openai/toolInvocation/invoked": "Saved to Cleve"
       }
     },
     {
@@ -431,6 +636,211 @@
       }
     },
     {
+      "name": "cleve_edit_database",
+      "title": "Edit database",
+      "description": "Change a database by name: add, rename, retype or remove properties; add, rename or remove a choice's options; add or remove views (a table, a board grouped by a select or status, a calendar by a date). Docs' values follow renames. Read the database first for the exact names.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "folderId": {
+            "type": "string",
+            "description": "The database's folder ID, or any folder inside it"
+          },
+          "addProperties": {
+            "description": "New properties",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "description": "Like Channel or Publish date. Not Title: every doc already has a title"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "text",
+                    "number",
+                    "select",
+                    "multiSelect",
+                    "status",
+                    "date",
+                    "person",
+                    "url",
+                    "checkbox"
+                  ],
+                  "description": "select is one choice, multiSelect several, status a list of steps (like Idea, Drafting, Published), person someone in the workspace"
+                },
+                "options": {
+                  "description": "The choices for select, multiSelect and status. A status without them gets Idea, Drafting, Ready and Published",
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "required": {
+                  "description": "Docs without a value show a warning",
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "name",
+                "type"
+              ]
+            }
+          },
+          "changeProperties": {
+            "description": "Changes to properties, each found by its current name",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "description": "The property's current name"
+                },
+                "newName": {
+                  "type": "string"
+                },
+                "type": {
+                  "description": "A new type. Values that still fit are kept, and a property that becomes a choice turns its values into options",
+                  "type": "string",
+                  "enum": [
+                    "text",
+                    "number",
+                    "select",
+                    "multiSelect",
+                    "status",
+                    "date",
+                    "person",
+                    "url",
+                    "checkbox"
+                  ]
+                },
+                "addOptions": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "renameOptions": {
+                  "description": "Docs with the old option move to the new name",
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "from": {
+                        "type": "string"
+                      },
+                      "to": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "from",
+                      "to"
+                    ]
+                  }
+                },
+                "removeOptions": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "required": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "name"
+              ]
+            }
+          },
+          "removeProperties": {
+            "description": "Names of properties to remove",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "addViews": {
+            "description": "New views. A board or calendar left without groupBy or dateProperty uses the first that fits",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "table",
+                    "board",
+                    "calendar"
+                  ]
+                },
+                "name": {
+                  "type": "string"
+                },
+                "groupBy": {
+                  "description": "Board: the select or status property its columns come from",
+                  "type": "string"
+                },
+                "dateProperty": {
+                  "description": "Calendar: the date property docs are placed by",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            }
+          },
+          "removeViews": {
+            "description": "Names of views to remove. A database keeps at least one",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "organization": {
+            "description": "Workspace to act in: an org id or exact name from cleve_list_orgs. Omit to use this client's saved selection, or your only workspace. Tools that take a doc ID always run in that doc's own workspace.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "folderId"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "data": {}
+        },
+        "required": [
+          "text"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Edit database",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "_meta": {
+        "openai/toolInvocation/invoking": "Updating the database…",
+        "openai/toolInvocation/invoked": "Updated the database"
+      }
+    },
+    {
       "name": "cleve_edit_note",
       "title": "Edit doc",
       "description": "Update an existing doc. A doc is a Markdown document whose title is its first H1.\n\n`content` replaces the whole document, so start it with `# Title` to set the title. To change part of a doc, use cleve_replace_in_note or cleve_insert_in_note instead: they keep the rest of the doc's text, tables, HTML blocks and comment threads, where rewriting the whole doc risks losing anything you did not reproduce. `title` on its own renames the doc: it rewrites only the first H1 (or adds one at the top) and leaves the rest of the document unchanged. With both, `title` replaces any H1 that `content` opens with, so the doc never gets two. Fields you leave out stay unchanged. Comment threads whose text you drop are re-anchored where the quoted text still appears.\n\nDoc content is Markdown and keeps the editor's formatting: headings (`##`, `###`), bullet, numbered and task lists (`- [ ]`), tables, blockquotes, code blocks, images, bold/italic and links.\n\nMore formatting the editor keeps:\n- Highlight: ==highlighted text==, or in a colour: <mark data-color=\"green\">text</mark> (green, blue, red, purple or yellow, the editor's colours). Keep a highlight's wrapper and colour when you edit inside it. Underline: ++underlined text++. Strikethrough: ~~text~~.\n- Maths: inline $E = mc^2$ (a lone price like $5 stays text), or a block with $$ on its own line before and after the formula.\n- YouTube video: on its own line, :::youtube {src=\"https://youtu.be/VIDEO_ID\" width=\"640\" height=\"480\" start=\"0\"} ::: . Only use a link the user gave you or a tool returned. It is the only ::: block; anything else after ::: shows as literal text.\n- Image: ![Alt text](https://...). To align it, write <img src=\"https://...\" alt=\"Alt text\" data-align=\"center\"> (left, center or right).\n- Task lists: - [ ] to do, - [x] done.\n- Do not write footnotes ([^1]); they don't render. Do not write other HTML tags such as <u>, <sup>, <sub> or <p style=...>: the save fails. Superscript, subscript and text alignment can't be written in Markdown.\n- An @mention of a person reads as <a data-person-id=\"...\" data-person-name=\"...\">@Name</a>. Keep existing ones exactly as they are; don't invent new ones.\n\nCallouts: a quote whose first line is `[!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]` or `[!CAUTION]` renders as a coloured box with an icon. Every line of it starts with `>`:\n\n> [!TIP]\n> Press Cmd+K to search every doc.\n\nUse them sparingly, for an aside the reader should not miss.\n\nToggles (collapsible sections the reader opens and closes) use GitHub's details HTML. The title goes in `<summary>`; the body is ordinary Markdown with a blank line after the summary and before the closing tag. Add `open` to `<details>` to start it expanded:\n\n<details>\n<summary>Show the full breakdown</summary>\n\nBody text, **lists**, tables, anything.\n\n</details>\n\nFor a collapsible section heading (a toggle heading), wrap the title in `<h1>`, `<h2>` or `<h3>` inside the summary: `<summary><h2>Pricing</h2></summary>`.\n\nMermaid: use a fenced `mermaid` block for static diagrams. The app supplies a light/dark theme.\n- Follow the user's styling; choose colours to suit the content. Cleve sometimes uses terracotta as an optional accent.\n- Prefer classDef/style for coloured nodes, with readable text and strokes. Leave floating labels and connectors to the host theme; global theme/themeVariables overrides can break contrast when switching modes.\n- Preserve existing content and styling unless asked to change it.\n\nInteractive HTML blocks: a fenced block whose info string is `html cleve-block` renders as a live, sandboxed widget instead of a code listing:\n\n```html cleve-block title=\"Compound interest calculator\"\n<div id=\"app\"></div>\n<script>/* ... */</script>\n```\n\nUse it for things a reader interacts with — calculators, quizzes, charts, simulations, diagrams, sortable tables. Use an ordinary `html` fence when the user wants to *read* the markup instead.\n\nAn existing widget's fence carries an `id=\"...\"` (for example `html cleve-block id=\"hb_x1y2z3\" title=\"...\"`). Keep it exactly as it is when you rewrite or move that widget; omit `id` on new widgets and Cleve assigns one.\n\nHTML blocks: follow the user's visual style and preserve existing content and interactions when editing. Cleve sometimes uses terracotta as an accent; it is optional, not a required palette.\n- Support the app's light AND dark modes. The iframe root has data-theme=\"light\" or \"dark\" and a matching dark class; follow this, not prefers-color-scheme. Keep text and controls readable in both modes, including with custom colours.\n- Theme-aware CSS variables are available: --cleve-bg (default canvas), --cleve-page, --cleve-fg, --cleve-muted, --cleve-surface, --cleve-border, --cleve-accent, --cleve-primary and --cleve-primary-fg, --cleve-ring, and --cleve-chart-1 through --cleve-chart-5. Prefer these for theme-dependent colours; custom palettes are welcome. Leave the canvas background unset to use Cleve's default surface.\n- CSS variables update automatically. For canvas/chart libraries, read them with getComputedStyle(document.documentElement) and redraw on cleve:themechange without resetting interaction state.\n- Return a responsive HTML fragment with optional scoped style/script. Fit the doc width, use accessible controls and visible keyboard focus, and avoid unnecessary outer framing.\n\nSandbox rules the markup must respect:\n- Inline <style> and <script> work.\n- Data fetching is blocked: fetch, XHR, WebSocket, and beacons all fail. The block cannot reach the network for data.\n- Scripts, stylesheets, fonts and images MAY load from https://cdnjs.cloudflare.com, https://cdn.jsdelivr.net/npm/ and https://unpkg.com. Scripts may also load from https://cdn.tailwindcss.com and https://code.jquery.com, and Google Fonts stylesheets work. Everything else is blocked by the Content Security Policy, including jsDelivr's /gh/ path, esm.sh and skypack.\n- Load libraries as classic `<script src>` builds, or as `<script type=\"module\">` imports from jsDelivr's /+esm URLs. React works either way, but plain DOM code is usually simpler.\n- Pin an exact version in every CDN URL (react@18.3.1, never react or react@18), so a new release cannot change or break the block.\n- Images may also load from Cleve's own file storage: reuse the link of an image already in the doc or one Cleve generated (it contains /api/storage/).\n- Don't inline images, fonts or files as base64 data: URIs; a block that does is refused. Use a storage or CDN link, or draw with SVG or CSS. A tiny icon is fine.\n- Keep the whole block under 100 KB of markup.\n- The block sizes itself; do not set a fixed body height.\n\nBidirectional links inside doc content: a doc can link to other docs and to folders with wikilink syntax that renders as a clickable chip. Doc links also show up as backlinks on the target doc.\n- Doc link: [[Label|/notes/<noteId>]] (doc links keep the /notes/ path)\n- Folder link: [[Label|/folders/<folderId>]]\nGet real ids from cleve_search_notes, cleve_list_recent_notes, cleve_list_notes_in_folder, or cleve_list_folders. Never invent an id.\nWhen a doc already contains [[...|/notes/...]] or [[...|/folders/...]] tokens, keep them exactly as they are; never rewrite them as [text](url) links or plain text. Use wikilinks, not URLs, whenever doc content links to the user's docs or folders (for example a table of contents or an index). Wikilinks are for doc content only, never for chat replies.",
@@ -496,6 +906,10 @@
       },
       "execution": {
         "taskSupport": "forbidden"
+      },
+      "_meta": {
+        "openai/toolInvocation/invoking": "Updating the doc…",
+        "openai/toolInvocation/invoked": "Updated the doc"
       }
     },
     {
@@ -658,6 +1072,10 @@
       },
       "execution": {
         "taskSupport": "forbidden"
+      },
+      "_meta": {
+        "openai/toolInvocation/invoking": "Getting the link…",
+        "openai/toolInvocation/invoked": "Got the link"
       }
     },
     {
@@ -760,6 +1178,10 @@
       },
       "execution": {
         "taskSupport": "forbidden"
+      },
+      "_meta": {
+        "openai/toolInvocation/invoking": "Updating the doc…",
+        "openai/toolInvocation/invoked": "Updated the doc"
       }
     },
     {
@@ -917,7 +1339,7 @@
     {
       "name": "cleve_list_folders",
       "title": "List folders",
-      "description": "List all folders",
+      "description": "List all folders. Folders with isDatabase are databases: read one with cleve_read_database, and add docs to it with cleve_add_database_docs so they get their property values.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -950,6 +1372,10 @@
       },
       "execution": {
         "taskSupport": "forbidden"
+      },
+      "_meta": {
+        "openai/toolInvocation/invoking": "Looking at folders…",
+        "openai/toolInvocation/invoked": "Checked folders"
       }
     },
     {
@@ -1049,6 +1475,10 @@
       },
       "execution": {
         "taskSupport": "forbidden"
+      },
+      "_meta": {
+        "openai/toolInvocation/invoking": "Looking in the folder…",
+        "openai/toolInvocation/invoked": "Checked the folder"
       }
     },
     {
@@ -1123,6 +1553,10 @@
       },
       "execution": {
         "taskSupport": "forbidden"
+      },
+      "_meta": {
+        "openai/toolInvocation/invoking": "Looking at recent docs…",
+        "openai/toolInvocation/invoked": "Checked recent docs"
       }
     },
     {
@@ -1408,7 +1842,7 @@
     {
       "name": "cleve_publish_note_template",
       "title": "Publish doc template to marketplace",
-      "description": "Publish a doc to the marketplace as a discoverable template anyone can install. Creates a separate snapshot copy with rich formatting; later source-doc edits do not update the template. Does not publish the source on its web profile or change source sharing. Returns the marketplace itemId; this is distinct from the source noteId.",
+      "description": "Publish a doc to the marketplace as a template anyone can install. Cleve reviews new templates before they're listed; until then they open only by link. Creates a separate snapshot copy with rich formatting; later source-doc edits do not update the template. Does not publish the source on its web profile or change source sharing. Returns the marketplace itemId; this is distinct from the source noteId.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1505,6 +1939,55 @@
       }
     },
     {
+      "name": "cleve_read_database",
+      "title": "Read database",
+      "description": "Read a database: a folder whose docs share properties (Status, Date and so on), shown as a table, board or calendar, like a content calendar. Returns its properties with their types and options, its views, and every doc's values. Read it before changing a database or setting values, to use the exact names and options that exist.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "folderId": {
+            "type": "string",
+            "description": "The database's folder ID, or any folder inside it"
+          },
+          "organization": {
+            "description": "Workspace to act in: an org id or exact name from cleve_list_orgs. Omit to use this client's saved selection, or your only workspace. Tools that take a doc ID always run in that doc's own workspace.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "folderId"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "data": {}
+        },
+        "required": [
+          "text"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Read database",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "_meta": {
+        "openai/toolInvocation/invoking": "Reading the database…",
+        "openai/toolInvocation/invoked": "Read the database"
+      }
+    },
+    {
       "name": "cleve_read_help",
       "title": "Read Cleve help",
       "description": "Read Cleve's own help centre: how Cleve works and how to do things in it. Call it with no paths to get the list of pages (path, title, what each covers) and the feature clips, then again with up to 3 paths to read those pages in full. Use it before answering any question about Cleve itself rather than answering from memory. Cleve MCP documentation: https://docs.cleve.ai/developers/mcp#help",
@@ -1544,12 +2027,16 @@
       },
       "execution": {
         "taskSupport": "forbidden"
+      },
+      "_meta": {
+        "openai/toolInvocation/invoking": "Checking Cleve help…",
+        "openai/toolInvocation/invoked": "Checked Cleve help"
       }
     },
     {
       "name": "cleve_read_note",
       "title": "Read doc",
-      "description": "Read a doc by its ID, from any workspace you can open it in. `content` is the whole doc as Markdown, with its title (the first H1), headings, lists, tables, doc links and interactive HTML blocks intact. `workspace` says where the doc lives: pass its `orgId` as `organization` to search, list or create related docs there. When `member` is false the doc was shared from a workspace you are not in, which cannot be searched or added to. Comment threads are not included: use cleve_list_note_comments. To edit, prefer cleve_view_note plus cleve_replace_in_note, which keep the rest of the doc's text and structure.",
+      "description": "Read a doc by its ID, from any workspace you can open it in. `content` is the whole doc as Markdown, with its title (the first H1), headings, lists, tables, doc links and interactive HTML blocks intact. A doc in a database also has `properties` (its values by name, like Status or Publish date) and `database`; change them with cleve_set_doc_properties. `workspace` says where the doc lives: pass its `orgId` as `organization` to search, list or create related docs there. When `member` is false the doc was shared from a workspace you are not in, which cannot be searched or added to. Comment threads are not included: use cleve_list_note_comments. To edit, prefer cleve_view_note plus cleve_replace_in_note, which keep the rest of the doc's text and structure.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1589,6 +2076,10 @@
       },
       "execution": {
         "taskSupport": "forbidden"
+      },
+      "_meta": {
+        "openai/toolInvocation/invoking": "Reading the doc…",
+        "openai/toolInvocation/invoked": "Read the doc"
       }
     },
     {
@@ -1635,6 +2126,10 @@
       },
       "execution": {
         "taskSupport": "forbidden"
+      },
+      "_meta": {
+        "openai/toolInvocation/invoking": "Reading transcripts…",
+        "openai/toolInvocation/invoked": "Read transcripts"
       }
     },
     {
@@ -1790,6 +2285,10 @@
       },
       "execution": {
         "taskSupport": "forbidden"
+      },
+      "_meta": {
+        "openai/toolInvocation/invoking": "Updating the doc…",
+        "openai/toolInvocation/invoked": "Updated the doc"
       }
     },
     {
@@ -2247,6 +2746,102 @@
       },
       "execution": {
         "taskSupport": "forbidden"
+      },
+      "_meta": {
+        "openai/toolInvocation/invoking": "Searching Cleve…",
+        "openai/toolInvocation/invoked": "Searched Cleve"
+      }
+    },
+    {
+      "name": "cleve_set_doc_properties",
+      "title": "Set doc properties",
+      "description": "Set properties on one or more docs, such as Status, Date or Owner in a database. Each value goes to every doc listed. Unknown names are kept as extra values on the doc. Read the database first to use its exact property names and options.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "noteIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The docs to change, up to 50 at a time"
+          },
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "value": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "boolean"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Text, a number, true/false, a list of names (multiSelect, person) or null to clear. Dates are YYYY-MM-DD. Select and status values must be one of the property's options."
+                }
+              },
+              "required": [
+                "name",
+                "value"
+              ]
+            },
+            "description": "The properties to set, by name"
+          },
+          "organization": {
+            "description": "Workspace to act in: an org id or exact name from cleve_list_orgs. Omit to use this client's saved selection, or your only workspace. Tools that take a doc ID always run in that doc's own workspace.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "noteIds",
+          "values"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "data": {}
+        },
+        "required": [
+          "text"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Set doc properties",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "_meta": {
+        "openai/toolInvocation/invoking": "Updating properties…",
+        "openai/toolInvocation/invoked": "Updated properties"
       }
     },
     {
@@ -2302,6 +2897,10 @@
       },
       "execution": {
         "taskSupport": "forbidden"
+      },
+      "_meta": {
+        "openai/toolInvocation/invoking": "Updating link access…",
+        "openai/toolInvocation/invoked": "Updated link access"
       }
     },
     {
@@ -2352,6 +2951,64 @@
       },
       "execution": {
         "taskSupport": "forbidden"
+      },
+      "_meta": {
+        "openai/toolInvocation/invoking": "Updating link access…",
+        "openai/toolInvocation/invoked": "Updated link access"
+      }
+    },
+    {
+      "name": "cleve_show_docs",
+      "title": "Show docs as cards",
+      "description": "Show up to 8 Cleve docs to the user as cards they can open, after you have found or saved them. Pass the doc IDs from search results, cleve_create_note or cleve_read_note, most relevant first. Use it when the user would want to open the docs, not for every search. The cards show each doc's title, a short preview and when it was updated, so don't repeat those in your reply.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "noteIds": {
+            "minItems": 1,
+            "maxItems": 8,
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Doc IDs to show, most relevant first (1 to 8)."
+          }
+        },
+        "required": [
+          "noteIds"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "data": {}
+        },
+        "required": [
+          "text"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Show docs as cards",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "_meta": {
+        "ui": {
+          "resourceUri": "ui://widget/cleve-docs.html"
+        },
+        "openai/outputTemplate": "ui://widget/cleve-docs.html",
+        "openai/toolInvocation/invoking": "Getting your docs…",
+        "openai/toolInvocation/invoked": "Here are your docs"
       }
     },
     {
@@ -2908,6 +3565,137 @@
       },
       "execution": {
         "taskSupport": "forbidden"
+      },
+      "_meta": {
+        "openai/toolInvocation/invoking": "Reading the doc…",
+        "openai/toolInvocation/invoked": "Read the doc"
+      }
+    },
+    {
+      "name": "fetch",
+      "title": "Fetch Cleve doc",
+      "description": "Read one Cleve doc in full by the id search returned. Returns { id, title, text, url, metadata }, where text is the whole doc as Markdown.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Doc id from a search result."
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "metadata": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "text",
+          "url"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Fetch Cleve doc",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "_meta": {
+        "openai/toolInvocation/invoking": "Reading the doc…",
+        "openai/toolInvocation/invoked": "Read the doc"
+      }
+    },
+    {
+      "name": "search",
+      "title": "Search Cleve",
+      "description": "Search the user's Cleve docs for a question or topic and return the best matches as { results: [{ id, title, url }] }. Read a result in full with fetch. Searches the workspace this client has selected, or every workspace the user belongs to when none is selected.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Words or a short question to look for in doc titles and text."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "url"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Search Cleve",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "_meta": {
+        "openai/toolInvocation/invoking": "Searching Cleve…",
+        "openai/toolInvocation/invoked": "Searched Cleve"
       }
     }
   ]

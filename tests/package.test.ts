@@ -32,7 +32,6 @@ const expectedFiles = [
   "scripts/check-distribution.ts",
   "tests/distribution.test.ts",
   "docs/cursor.md",
-  "docs/smithery.md",
   "mcp.json",
   "package.json",
   "plugin.json",
