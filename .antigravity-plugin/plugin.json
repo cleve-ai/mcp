@@ -1,0 +1,21 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "cleve",
+  "displayName": "Cleve",
+  "version": "1.1.0",
+  "description": "Bring your Cleve docs into Antigravity. Find relevant docs and project knowledge, save conversation summaries, and update existing docs.",
+  "logo": "assets/directory-logo.png",
+  "suggestedPrompts": [
+    "Find relevant context in my Cleve workspace for this project and explain what you found.",
+    "Save a summary of this conversation to Cleve.",
+    "Update the Cleve doc for this project with the decisions we just made."
+  ],
+  "author": {
+    "name": "Cleve Sdn. Bhd.",
+    "url": "https://cleve.ai"
+  },
+  "homepage": "https://cleve.ai",
+  "repository": "https://github.com/cleve-ai/mcp",
+  "license": "MIT",
+  "keywords": ["cleve", "docs", "knowledge", "workspace", "productivity", "mcp"]
+}

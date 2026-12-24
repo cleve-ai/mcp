@@ -17,6 +17,7 @@ const VAULT = /https:\/\/(?:send\.bitwarden|vault\.bitwarden)\.com\//i;
 const root = new URL("../", import.meta.url).pathname;
 const skillNames = ["recall", "save", "share", "update"];
 const expectedFiles = [
+  ".antigravity-plugin/plugin.json",
   ".gitignore",
   "LICENSE",
   "LICENSE-SCOPE.md",
@@ -31,8 +32,10 @@ const expectedFiles = [
   "mcp-release.json",
   "scripts/check-distribution.ts",
   "tests/distribution.test.ts",
+  "docs/antigravity.md",
   "docs/cursor.md",
   "mcp.json",
+  "mcp_config.json",
   "package.json",
   "plugin.json",
   ...skillNames.map((name) => `skills/${name}/SKILL.md`),
@@ -120,6 +123,33 @@ test("MCP configuration connects only to Cleve without credentials or local exec
     mcpServers: {
       cleve: { type: "streamable-http", url: "https://app.cleve.ai/mcp" },
     },
+  });
+});
+
+test("Antigravity manifest has the Marketplace fields and matches the portable package", async () => {
+  const manifest = await Bun.file(
+    join(root, ".antigravity-plugin/plugin.json")
+  ).json();
+  const portable = await Bun.file(join(root, "plugin.json")).json();
+  expect(manifest.$schema).toBe(
+    "https://antigravity.google/schemas/v1/plugin.json"
+  );
+  expect(manifest.displayName).toBe("Cleve");
+  for (const field of ["name", "version", "homepage", "repository", "license"]) {
+    expect(manifest[field]).toBe(portable[field]);
+  }
+  expect(manifest.author.name).toBe(portable.author.name);
+  expect(manifest.description.length).toBeGreaterThanOrEqual(120);
+  expect(manifest.description.length).toBeLessThanOrEqual(160);
+  expect(manifest.suggestedPrompts.length).toBeGreaterThan(0);
+  expect(manifest.suggestedPrompts.length).toBeLessThanOrEqual(3);
+  expect(expectedFiles).toContain(manifest.logo);
+});
+
+test("Antigravity connects to the same endpoint as the portable package", async () => {
+  const portable = await Bun.file(join(root, "mcp.json")).json();
+  expect(await Bun.file(join(root, "mcp_config.json")).json()).toEqual({
+    mcpServers: { cleve: { url: portable.mcpServers.cleve.url } },
   });
 });
 
