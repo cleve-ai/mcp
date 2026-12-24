@@ -47,6 +47,16 @@ The public repository to use for the Cursor submission is [cleve-ai/mcp](https:/
 
 Cleve calls workspace content **docs**. Existing MCP names such as `cleve_read_note`, input fields such as `noteId`, and `/notes/` URLs stay compatible.
 
+## Antigravity
+
+`.antigravity-plugin/plugin.json` and `mcp_config.json` package the same connection and skills for Google Antigravity. To install from this repository with the Antigravity CLI:
+
+```sh
+agy plugin install https://github.com/cleve-ai/mcp
+```
+
+Sign in to Cleve when Antigravity opens your browser. This package has not yet been tested inside Antigravity or submitted to its Marketplace. See [Antigravity preparation and review](docs/antigravity.md) for the remaining checks.
+
 ## Reusable skills
 
 - **save**: save a useful summary of the available conversation as one new private doc.
