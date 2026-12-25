@@ -1,6 +1,6 @@
 # Cleve MCP
 
-![Cleve](assets/cleve-icon-square.svg)
+<img src="assets/cleve-icon-square.svg" alt="Cleve" width="96" height="96">
 
 Bring your Cleve workspace into your AI agent. Find relevant docs and project knowledge, read the source material, and use it as context for your work. Capture ideas and outcomes as new docs, update existing docs, and organize knowledge into folders. When you want to share something publicly, create a summary with a read-only link others can open.
 
@@ -55,7 +55,7 @@ Cleve calls workspace content **docs**. Existing MCP names such as `cleve_read_n
 agy plugin install https://github.com/cleve-ai/mcp
 ```
 
-Sign in to Cleve when Antigravity opens your browser. This package has not yet been tested inside Antigravity or submitted to its Marketplace. See [Antigravity preparation and review](docs/antigravity.md) for the remaining checks.
+Then open **Plugins → Installed → Cleve → Accounts** in the Antigravity app, click **Sign in**, approve the connection in your browser and paste the code back into Antigravity. Doc cards and previews need version 2.34 or later of the app; the CLI shows text. The plugin is not in the Antigravity Marketplace yet. See [Antigravity preparation and review](docs/antigravity.md) for what has been checked.
 
 ## Reusable skills
 
