@@ -1,5 +1,5 @@
 {
-  "instructions": "Cleve docs, folders and skills live in workspaces (organizations), and an account can belong to several. Every workspace tool accepts an optional `organization` argument (an org id or exact name). Call cleve_list_orgs first to see the workspaces and which one this client currently targets. If a call fails because no workspace is selected, pass `organization`, or call cleve_switch_org once to save a default for this client. Tools that take a doc ID act on that doc wherever you have access to it, in the workspace it belongs to, so they need no `organization`. cleve_read_note returns the doc's `workspace`: pass it as `organization` to search, list or create related docs beside it. A doc shared with you from a workspace you are not a member of can be read and edited as shared, but that workspace cannot be searched or added to. Every Cleve doc has a URL: https://app.cleve.ai/notes/NOTE_ID. Replace NOTE_ID with the exact doc ID (noteId, id, or _id) returned by a tool or supplied in the active doc context. Public, link-shared, and private docs all use /notes/<noteId>; do not use /share/<noteId> or a cleve.ai/@<handle>/<noteId> personal site address for a doc link. Never invent an ID. In chat replies, use a clickable Markdown link when delivering a created doc or when the user asks to open or link a doc; prefer the url returned by the tool. A doc URL does not grant access or make the doc public: existing sharing permissions still apply. A database is a folder whose docs share properties (Status, Channel, Publish date and so on), shown as a table, a board and a calendar, like a content calendar. cleve_read_database shows one, cleve_create_database makes one, cleve_edit_database changes its properties and views, cleve_add_database_docs adds docs with their values and cleve_set_doc_properties changes values. Use names, not ids, for properties, options and views. Docs and folders in results carry a `url` that opens them in Cleve. When you point the user to a doc or folder, or answer from one, link it with that url as a normal Markdown link, e.g. [Q3 Plan](https://app.cleve.ai/notes/<id>), so they can open the source. Sharing and publishing are separate: email collaborators and link access control who can view or edit a doc; web publishing lists a readable post on the owner's public Cleve profile; marketplace publishing creates an installable template copy. Use cleve_get_note_sharing to inspect access, invitations, requests and activity. Copying or returning a doc URL never changes access. Restricted link access and unpublishing do not revoke other grants or inherited folder access. For any question about Cleve itself (how to do something in the app, where a setting or button is, whether something is possible, plans and limits, the Mac or phone apps, connecting AI assistants, or why something isn't working), call cleve_read_help before answering: it reads Cleve's own help centre, which is kept up to date with the product. Answer from what it returns, link the page's url, and say you're not sure rather than guessing when no page covers it.",
+  "instructions": "Cleve docs, folders and skills live in workspaces (organizations), and an account can belong to several. Every workspace tool accepts an optional `organization` argument (an org id or exact name). Call cleve_list_orgs first to see the workspaces and which one this client currently targets. If a call fails because no workspace is selected, pass `organization`, or call cleve_switch_org once to save a default for this client. Tools that take a doc ID act on that doc wherever you have access to it, in the workspace it belongs to, so they need no `organization`. cleve_read_note returns the doc's `workspace`: pass it as `organization` to search, list or create related docs beside it. A doc shared with you from a workspace you are not a member of can be read and edited as shared, but that workspace cannot be searched or added to. Every Cleve doc has a URL: https://app.cleve.ai/notes/NOTE_ID. Replace NOTE_ID with the exact doc ID (noteId, id, or _id) returned by a tool or supplied in the active doc context. Public, link-shared, and private docs all use /notes/<noteId>; do not use /share/<noteId> or a cleve.ai/@<handle>/<noteId> personal site address for a doc link. Never invent an ID. In chat replies, use a clickable Markdown link when delivering a created doc or when the user asks to open or link a doc; prefer the url returned by the tool. A doc URL does not grant access or make the doc public: existing sharing permissions still apply. A database is a folder whose docs share properties (Status, Channel, Publish date and so on), shown as a table, a board and a calendar, like a content calendar. cleve_read_database shows one, whole or only the docs that match filters, sorted, with counts and sums; cleve_create_database makes one, cleve_edit_database changes its properties and views and can make docs repeat, cleve_add_database_docs adds docs with their values and cleve_set_doc_properties changes values, on many docs at once. Use names, not ids, for properties, options and views. Docs and folders in results carry a `url` that opens them in Cleve. When you point the user to a doc or folder, or answer from one, link it with that url as a normal Markdown link, e.g. [Q3 Plan](https://app.cleve.ai/notes/<id>), so they can open the source. Sharing and publishing are separate: email collaborators and link access control who can view or edit a doc; web publishing lists a readable post on the owner's public Cleve profile; marketplace publishing creates an installable template copy. Use cleve_get_note_sharing to inspect access, invitations, requests and activity. Copying or returning a doc URL never changes access. Restricted link access and unpublishing do not revoke other grants or inherited folder access. For any question about Cleve itself (how to do something in the app, where a setting or button is, whether something is possible, plans and limits, the Mac or phone apps, connecting AI assistants, or why something isn't working), call cleve_read_help before answering: it reads Cleve's own help centre, which is kept up to date with the product. Answer from what it returns, link the page's url, and say you're not sure rather than guessing when no page covers it.",
   "tools": [
     {
       "name": "cleve_add_comment",
@@ -59,7 +59,7 @@
     {
       "name": "cleve_add_database_docs",
       "title": "Add docs to database",
-      "description": "Add docs to a database, each with a title and its property values, like the posts in a content calendar. Write their text afterwards with the tools that edit docs.",
+      "description": "Add docs to a database, each with a title and its property values, like the posts in a content calendar. Returns each doc's values as saved. Write their text afterwards with the tools that edit docs.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -105,7 +105,7 @@
                             "type": "null"
                           }
                         ],
-                        "description": "Text, a number, true/false, a list of names (multiSelect, person) or null to clear. Dates are YYYY-MM-DD. Select and status values must be one of the property's options."
+                        "description": "Text, a number, true/false, a list of names (multiSelect, person) or null to clear. A date is YYYY-MM-DD, or with a time 2027-01-10T09:30:00+08:00: the time on the user's clock, then how far their time zone is from UTC on that day. For something that lasts, add its end after a slash, less than 24 hours later: 2027-01-10T09:30:00+08:00/2027-01-10T11:00:00+08:00. Give a time only when there is one. Select and status values must be one of the property's options. People are named as the database names them, or me for the user"
                       }
                     },
                     "required": [
@@ -288,6 +288,18 @@
                 "required": {
                   "description": "Docs without a value show a warning",
                   "type": "boolean"
+                },
+                "format": {
+                  "description": "repeat, on a select: its options say how often a doc repeats (Daily, Weekly, Monthly, Quarterly, Yearly when left out, or like Every 2 weeks). When a doc with one set reaches its status's last step, the next doc is made: the same title and values, its status back at the first step, its date moved on and any other dates empty. Its text is the same too, or the template's when the database has one. Needs a status and a date property. slug, on text: only lowercase letters, numbers and hyphens. createdTime and lastEditedTime, on a date, and createdBy and lastEditedBy, on a person: Cleve fills these in from the doc, so they can't be set",
+                  "type": "string",
+                  "enum": [
+                    "slug",
+                    "repeat",
+                    "createdTime",
+                    "createdBy",
+                    "lastEditedTime",
+                    "lastEditedBy"
+                  ]
                 }
               },
               "required": [
@@ -638,7 +650,7 @@
     {
       "name": "cleve_edit_database",
       "title": "Edit database",
-      "description": "Change a database by name: add, rename, retype or remove properties; add, rename or remove a choice's options; add or remove views (a table, a board grouped by a select or status, a calendar by a date). Docs' values follow renames. Read the database first for the exact names.",
+      "description": "Change a database by name: add, rename, retype, order or remove properties; add, rename or remove a choice's options; make docs repeat (weekly, monthly); add, change, order or remove views (a table, a board grouped by a select or status, a calendar by a date), with their filters, sorts and shown properties. Docs' values and views' filters follow renames. A change that would clear values docs have isn't made: it says how many docs, for you to ask the user. Read the database first for the exact names.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -681,6 +693,18 @@
                 "required": {
                   "description": "Docs without a value show a warning",
                   "type": "boolean"
+                },
+                "format": {
+                  "description": "repeat, on a select: its options say how often a doc repeats (Daily, Weekly, Monthly, Quarterly, Yearly when left out, or like Every 2 weeks). When a doc with one set reaches its status's last step, the next doc is made: the same title and values, its status back at the first step, its date moved on and any other dates empty. Its text is the same too, or the template's when the database has one. Needs a status and a date property. slug, on text: only lowercase letters, numbers and hyphens. createdTime and lastEditedTime, on a date, and createdBy and lastEditedBy, on a person: Cleve fills these in from the doc, so they can't be set",
+                  "type": "string",
+                  "enum": [
+                    "slug",
+                    "repeat",
+                    "createdTime",
+                    "createdBy",
+                    "lastEditedTime",
+                    "lastEditedBy"
+                  ]
                 }
               },
               "required": [
@@ -750,6 +774,25 @@
                 },
                 "required": {
                   "type": "boolean"
+                },
+                "format": {
+                  "description": "As for a new property, or null to take it off",
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "enum": [
+                        "slug",
+                        "repeat",
+                        "createdTime",
+                        "createdBy",
+                        "lastEditedTime",
+                        "lastEditedBy"
+                      ]
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
                 }
               },
               "required": [
@@ -759,6 +802,13 @@
           },
           "removeProperties": {
             "description": "Names of properties to remove",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "propertyOrder": {
+            "description": "Property names in the order wanted. Any left out follow as they are",
             "type": "array",
             "items": {
               "type": "string"
@@ -782,16 +832,237 @@
                   "type": "string"
                 },
                 "groupBy": {
-                  "description": "Board: the select or status property its columns come from",
-                  "type": "string"
+                  "description": "Board: the select or status its columns come from. Table: the one its rows are grouped by, null for none. Calendar: the one docs take their colours from, null for none",
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
                 },
                 "dateProperty": {
                   "description": "Calendar: the date property docs are placed by",
                   "type": "string"
+                },
+                "filters": {
+                  "description": "Only docs matching all of these show. [] for no filters",
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "property": {
+                        "type": "string",
+                        "description": "A property's name, or Title. A read takes Created time, Created by, Last edited time, Last edited by in any database; a view needs them added as properties first"
+                      },
+                      "operator": {
+                        "type": "string",
+                        "enum": [
+                          "is",
+                          "isNot",
+                          "contains",
+                          "isEmpty",
+                          "isNotEmpty",
+                          "lt",
+                          "lte",
+                          "gt",
+                          "gte",
+                          "between",
+                          "within"
+                        ],
+                        "description": "Text and URL: contains, is, isNot. Select, status, multiSelect, person: is, isNot. Checkbox: is. Number: is, isNot, lt, lte, gt, gte. Date: is, lt (before), lte, gt (after), gte, between, within. All but checkbox: isEmpty, isNotEmpty"
+                      },
+                      "value": {
+                        "description": "What to compare with. A date is a day (YYYY-MM-DD), which matches any time on it, or today, tomorrow, yesterday, oneWeekAgo, oneWeekFromNow, oneMonthAgo, oneMonthFromNow; within takes thisWeek, lastWeek, nextWeek, thisMonth, lastMonth, nextMonth, past7Days, next7Days, past30Days, next30Days. A person can be me: in a view, whoever is looking at it. Leave out for isEmpty and isNotEmpty",
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "boolean"
+                          }
+                        ]
+                      },
+                      "endValue": {
+                        "description": "between: the last day",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "property",
+                      "operator"
+                    ]
+                  }
+                },
+                "sorts": {
+                  "description": "The order docs show in, ties settled by the next",
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "property": {
+                        "type": "string",
+                        "description": "A property's name, or Title. A read takes Created time, Created by, Last edited time, Last edited by in any database; a view needs them added as properties first"
+                      },
+                      "direction": {
+                        "type": "string",
+                        "enum": [
+                          "asc",
+                          "desc"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "property",
+                      "direction"
+                    ]
+                  }
+                },
+                "properties": {
+                  "description": "The properties it shows, in order. null for all",
+                  "anyOf": [
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
                 }
               },
               "required": [
                 "type"
+              ]
+            }
+          },
+          "changeViews": {
+            "description": "Changes to views, each found by its current name. Each setting given replaces the one it had; the rest stay",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "description": "The view's current name"
+                },
+                "newName": {
+                  "type": "string"
+                },
+                "groupBy": {
+                  "description": "Board: the select or status its columns come from. Table: the one its rows are grouped by, null for none. Calendar: the one docs take their colours from, null for none",
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "dateProperty": {
+                  "description": "Calendar: the date property docs are placed by",
+                  "type": "string"
+                },
+                "filters": {
+                  "description": "Only docs matching all of these show. [] for no filters",
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "property": {
+                        "type": "string",
+                        "description": "A property's name, or Title. A read takes Created time, Created by, Last edited time, Last edited by in any database; a view needs them added as properties first"
+                      },
+                      "operator": {
+                        "type": "string",
+                        "enum": [
+                          "is",
+                          "isNot",
+                          "contains",
+                          "isEmpty",
+                          "isNotEmpty",
+                          "lt",
+                          "lte",
+                          "gt",
+                          "gte",
+                          "between",
+                          "within"
+                        ],
+                        "description": "Text and URL: contains, is, isNot. Select, status, multiSelect, person: is, isNot. Checkbox: is. Number: is, isNot, lt, lte, gt, gte. Date: is, lt (before), lte, gt (after), gte, between, within. All but checkbox: isEmpty, isNotEmpty"
+                      },
+                      "value": {
+                        "description": "What to compare with. A date is a day (YYYY-MM-DD), which matches any time on it, or today, tomorrow, yesterday, oneWeekAgo, oneWeekFromNow, oneMonthAgo, oneMonthFromNow; within takes thisWeek, lastWeek, nextWeek, thisMonth, lastMonth, nextMonth, past7Days, next7Days, past30Days, next30Days. A person can be me: in a view, whoever is looking at it. Leave out for isEmpty and isNotEmpty",
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "boolean"
+                          }
+                        ]
+                      },
+                      "endValue": {
+                        "description": "between: the last day",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "property",
+                      "operator"
+                    ]
+                  }
+                },
+                "sorts": {
+                  "description": "The order docs show in, ties settled by the next",
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "property": {
+                        "type": "string",
+                        "description": "A property's name, or Title. A read takes Created time, Created by, Last edited time, Last edited by in any database; a view needs them added as properties first"
+                      },
+                      "direction": {
+                        "type": "string",
+                        "enum": [
+                          "asc",
+                          "desc"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "property",
+                      "direction"
+                    ]
+                  }
+                },
+                "properties": {
+                  "description": "The properties it shows, in order. null for all",
+                  "anyOf": [
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "name"
               ]
             }
           },
@@ -801,6 +1072,17 @@
             "items": {
               "type": "string"
             }
+          },
+          "viewOrder": {
+            "description": "View names in the order wanted, the first being the one the database opens on. Any left out follow as they are",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "clearValues": {
+            "description": "true to clear docs' values that a removed option or a new type doesn't keep. Set it only once the user agrees to losing them",
+            "type": "boolean"
           },
           "organization": {
             "description": "Workspace to act in: an org id or exact name from cleve_list_orgs. Omit to use this client's saved selection, or your only workspace. Tools that take a doc ID always run in that doc's own workspace.",
@@ -1435,7 +1717,7 @@
     {
       "name": "cleve_list_notes_in_folder",
       "title": "List docs in folder",
-      "description": "List docs in a specific folder",
+      "description": "List docs in a specific folder, with when each was made and last edited, and by whom",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1516,7 +1798,7 @@
     {
       "name": "cleve_list_recent_notes",
       "title": "List recent docs",
-      "description": "List your most recently updated docs",
+      "description": "List your most recently updated docs, with when each was made and last edited, and by whom",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1941,13 +2223,123 @@
     {
       "name": "cleve_read_database",
       "title": "Read database",
-      "description": "Read a database: a folder whose docs share properties (Status, Date and so on), shown as a table, board or calendar, like a content calendar. Returns its properties with their types and options, its views, and every doc's values. Read it before changing a database or setting values, to use the exact names and options that exist.",
+      "description": "Read a database: a folder whose docs share properties (Status, Date and so on), shown as a table, board or calendar, like a content calendar. Returns its properties with their types and options, its views with their filters and order, and its docs' values. Ask for only what you need: filters, sorts, a view, a page (limit, offset), or counts and sums (groupBy, sum). Find docs by who made or last edited them and when, too. Read it before changing a database or setting values, to use the exact names and options that exist.",
       "inputSchema": {
         "type": "object",
         "properties": {
           "folderId": {
             "type": "string",
             "description": "The database's folder ID, or any folder inside it"
+          },
+          "view": {
+            "description": "A view's name: start from its filters and order",
+            "type": "string"
+          },
+          "filters": {
+            "description": "Only docs matching all of these (and the view's). lt, lte, gt and gte also take an exact time, say for what changed since one: Last edited time, gte, 2027-01-10T09:30:00+08:00",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "property": {
+                  "type": "string",
+                  "description": "A property's name, or Title. A read takes Created time, Created by, Last edited time, Last edited by in any database; a view needs them added as properties first"
+                },
+                "operator": {
+                  "type": "string",
+                  "enum": [
+                    "is",
+                    "isNot",
+                    "contains",
+                    "isEmpty",
+                    "isNotEmpty",
+                    "lt",
+                    "lte",
+                    "gt",
+                    "gte",
+                    "between",
+                    "within"
+                  ],
+                  "description": "Text and URL: contains, is, isNot. Select, status, multiSelect, person: is, isNot. Checkbox: is. Number: is, isNot, lt, lte, gt, gte. Date: is, lt (before), lte, gt (after), gte, between, within. All but checkbox: isEmpty, isNotEmpty"
+                },
+                "value": {
+                  "description": "What to compare with. A date is a day (YYYY-MM-DD), which matches any time on it, or today, tomorrow, yesterday, oneWeekAgo, oneWeekFromNow, oneMonthAgo, oneMonthFromNow; within takes thisWeek, lastWeek, nextWeek, thisMonth, lastMonth, nextMonth, past7Days, next7Days, past30Days, next30Days. A person can be me: in a view, whoever is looking at it. Leave out for isEmpty and isNotEmpty",
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "boolean"
+                    }
+                  ]
+                },
+                "endValue": {
+                  "description": "between: the last day",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "property",
+                "operator"
+              ]
+            }
+          },
+          "sorts": {
+            "description": "The order to list docs in, instead of the view's. Without a view or sorts, the newest docs come first",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "property": {
+                  "type": "string",
+                  "description": "A property's name, or Title. A read takes Created time, Created by, Last edited time, Last edited by in any database; a view needs them added as properties first"
+                },
+                "direction": {
+                  "type": "string",
+                  "enum": [
+                    "asc",
+                    "desc"
+                  ]
+                }
+              },
+              "required": [
+                "property",
+                "direction"
+              ]
+            }
+          },
+          "properties": {
+            "description": "Only give these properties' values, to keep the answer short. Created time, Created by, Last edited time, Last edited by come only if named here or added as properties",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "limit": {
+            "description": "How many docs to list, up to 300. 0 for only the counts and sums",
+            "type": "number"
+          },
+          "offset": {
+            "description": "How many docs to skip, for the next page",
+            "type": "number"
+          },
+          "groupBy": {
+            "description": "Count the matching docs by this property. Dates are counted by month",
+            "type": "string"
+          },
+          "sum": {
+            "description": "Number properties to add up, over every matching doc and in each group",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "timeZone": {
+            "description": "The user's time zone, like Asia/Kuala_Lumpur. It decides what today and thisWeek mean, the day a time falls on, and the clock times are given in. UTC without it",
+            "type": "string"
           },
           "organization": {
             "description": "Workspace to act in: an org id or exact name from cleve_list_orgs. Omit to use this client's saved selection, or your only workspace. Tools that take a doc ID always run in that doc's own workspace.",
@@ -2036,7 +2428,7 @@
     {
       "name": "cleve_read_note",
       "title": "Read doc",
-      "description": "Read a doc by its ID, from any workspace you can open it in. `content` is the whole doc as Markdown, with its title (the first H1), headings, lists, tables, doc links and interactive HTML blocks intact. A doc in a database also has `properties` (its values by name, like Status or Publish date) and `database`; change them with cleve_set_doc_properties. `workspace` says where the doc lives: pass its `orgId` as `organization` to search, list or create related docs there. When `member` is false the doc was shared from a workspace you are not in, which cannot be searched or added to. Comment threads are not included: use cleve_list_note_comments. To edit, prefer cleve_view_note plus cleve_replace_in_note, which keep the rest of the doc's text and structure.",
+      "description": "Read a doc by its ID, from any workspace you can open it in. `content` is the whole doc as Markdown, with its title (the first H1), headings, lists, tables, doc links and interactive HTML blocks intact. A doc in a database also has `properties` (its values by name, like Status or Publish date) and `database`; change them with cleve_set_doc_properties. `createdAt`, `createdBy`, `editedAt` and `editedBy` say when it was made and last edited, and by whom. `workspace` says where the doc lives: pass its `orgId` as `organization` to search, list or create related docs there. When `member` is false the doc was shared from a workspace you are not in, which cannot be searched or added to. Comment threads are not included: use cleve_list_note_comments. To edit, prefer cleve_view_note plus cleve_replace_in_note, which keep the rest of the doc's text and structure.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2686,7 +3078,7 @@
     {
       "name": "cleve_search_notes",
       "title": "Search docs",
-      "description": "Search your docs. `searchType` \"keyword\" (the default) matches exact words, phrases and titles; \"semantic\" matches by meaning, for topics and questions such as \"what I wrote about hiring\", and also returns the matching passages. Each result includes its doc URL.",
+      "description": "Search your docs. `searchType` \"keyword\" (the default) matches exact words, phrases and titles; \"semantic\" matches by meaning, for topics and questions such as \"what I wrote about hiring\", and also returns the matching passages. Each result includes its doc URL, and when the doc was made and last edited, and by whom (`createdAt`, `createdBy`, `editedAt`, `editedBy`), which tells similar docs apart.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2755,18 +3147,19 @@
     {
       "name": "cleve_set_doc_properties",
       "title": "Set doc properties",
-      "description": "Set properties on one or more docs, such as Status, Date or Owner in a database. Each value goes to every doc listed. Unknown names are kept as extra values on the doc. Read the database first to use its exact property names and options.",
+      "description": "Set properties on one or more docs, such as Status, Date or Owner in a database: the same values on several (noteIds and values), or different ones on each (docs). Returns the values as saved, and the next doc when finishing one that repeats. In a database only its own properties can be set. Read the database first to use its exact property names and options.",
       "inputSchema": {
         "type": "object",
         "properties": {
           "noteIds": {
+            "description": "Docs that all get the same values, with values",
             "type": "array",
             "items": {
               "type": "string"
-            },
-            "description": "The docs to change, up to 50 at a time"
+            }
           },
           "values": {
+            "description": "The properties to set on every doc in noteIds, by name",
             "type": "array",
             "items": {
               "type": "object",
@@ -2795,25 +3188,74 @@
                       "type": "null"
                     }
                   ],
-                  "description": "Text, a number, true/false, a list of names (multiSelect, person) or null to clear. Dates are YYYY-MM-DD. Select and status values must be one of the property's options."
+                  "description": "Text, a number, true/false, a list of names (multiSelect, person) or null to clear. A date is YYYY-MM-DD, or with a time 2027-01-10T09:30:00+08:00: the time on the user's clock, then how far their time zone is from UTC on that day. For something that lasts, add its end after a slash, less than 24 hours later: 2027-01-10T09:30:00+08:00/2027-01-10T11:00:00+08:00. Give a time only when there is one. Select and status values must be one of the property's options. People are named as the database names them, or me for the user"
                 }
               },
               "required": [
                 "name",
                 "value"
               ]
-            },
-            "description": "The properties to set, by name"
+            }
+          },
+          "docs": {
+            "description": "Docs that each get their own values. Up to 50 docs in one call, however they're listed",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "noteId": {
+                  "type": "string"
+                },
+                "values": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "value": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "boolean"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "description": "Text, a number, true/false, a list of names (multiSelect, person) or null to clear. A date is YYYY-MM-DD, or with a time 2027-01-10T09:30:00+08:00: the time on the user's clock, then how far their time zone is from UTC on that day. For something that lasts, add its end after a slash, less than 24 hours later: 2027-01-10T09:30:00+08:00/2027-01-10T11:00:00+08:00. Give a time only when there is one. Select and status values must be one of the property's options. People are named as the database names them, or me for the user"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "value"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "noteId",
+                "values"
+              ]
+            }
           },
           "organization": {
             "description": "Workspace to act in: an org id or exact name from cleve_list_orgs. Omit to use this client's saved selection, or your only workspace. Tools that take a doc ID always run in that doc's own workspace.",
             "type": "string"
           }
         },
-        "required": [
-          "noteIds",
-          "values"
-        ],
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "outputSchema": {
@@ -3513,6 +3955,63 @@
       },
       "execution": {
         "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "cleve_upload_image",
+      "title": "Upload image",
+      "description": "Upload a picture to Cleve so a doc can show it. Use this for a picture on the computer you are working on, or one you made; a picture that is already online can go in a doc by its https link. Uploading doesn't change the doc: put the returned `markdown` in it with cleve_insert_in_note or cleve_replace_in_note.\n\nFor a picture file, when you can run commands, leave out `data`. You get a one-time `uploadUrl`: send the file to it with the returned `command`, which answers with `url` and `markdown`. Never read a picture file into `data` yourself: it is slow and one wrong character breaks the picture. `data` is for apps that already hold the picture's bytes.\n\nPNG, JPEG, GIF, WebP and AVIF, up to 10 MB through `uploadUrl` and 3 MB through `data`. SVG isn't accepted. Anyone who has a picture's address can open it, as with pictures added in Cleve. Cleve MCP documentation: https://docs.cleve.ai/developers/mcp#pictures",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "noteId": {
+            "type": "string",
+            "description": "Doc the picture is for. You need to be able to edit it."
+          },
+          "data": {
+            "description": "The picture as base64, or a data: URL. Omit to get an upload address for a file.",
+            "type": "string"
+          },
+          "filename": {
+            "description": "The picture's file name, also used as its description, e.g. revenue-chart.png.",
+            "type": "string"
+          },
+          "organization": {
+            "description": "Workspace to act in: an org id or exact name from cleve_list_orgs. Omit to use this client's saved selection, or your only workspace. Tools that take a doc ID always run in that doc's own workspace.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "noteId"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "data": {}
+        },
+        "required": [
+          "text"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Upload image",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "_meta": {
+        "openai/toolInvocation/invoking": "Uploading the image…",
+        "openai/toolInvocation/invoked": "Image upload ready"
       }
     },
     {

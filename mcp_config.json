@@ -1,7 +1,10 @@
 {
   "mcpServers": {
     "cleve": {
-      "url": "https://app.cleve.ai/mcp"
+      "url": "https://app.cleve.ai/mcp",
+      "headers": {
+        "X-Cleve-Client": "antigravity"
+      }
     }
   }
 }
