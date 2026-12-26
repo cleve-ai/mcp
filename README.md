@@ -55,7 +55,7 @@ Cleve calls workspace content **docs**. Existing MCP names such as `cleve_read_n
 agy plugin install https://github.com/cleve-ai/mcp
 ```
 
-Then open **Plugins → Installed → Cleve → Accounts** in the Antigravity app, click **Sign in**, approve the connection in your browser and paste the code back into Antigravity. Doc cards and previews need version 2.34 or later of the app; the CLI shows text. The plugin is not in the Antigravity Marketplace yet. See [Antigravity preparation and review](docs/antigravity.md) for what has been checked.
+Then open **Plugins → Installed → Cleve → Accounts** in the Antigravity app, click **Sign in**, approve the connection in your browser and paste the code back into Antigravity. Doc cards and previews need version 2.34 or later of the app; the CLI shows text. Ask Antigravity to open a doc or database in Cleve's side pane to read and edit it beside the chat. The plugin is not in the Antigravity Marketplace yet. See [Antigravity preparation and review](docs/antigravity.md) for what has been checked.
 
 ## Reusable skills
 

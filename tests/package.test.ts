@@ -149,7 +149,13 @@ test("Antigravity manifest has the Marketplace fields and matches the portable p
 test("Antigravity connects to the same endpoint as the portable package", async () => {
   const portable = await Bun.file(join(root, "mcp.json")).json();
   expect(await Bun.file(join(root, "mcp_config.json")).json()).toEqual({
-    mcpServers: { cleve: { url: portable.mcpServers.cleve.url } },
+    mcpServers: {
+      cleve: {
+        url: portable.mcpServers.cleve.url,
+        // Asks the server for the side pane, which only Antigravity can open.
+        headers: { "X-Cleve-Client": "antigravity" },
+      },
+    },
   });
 });
 
