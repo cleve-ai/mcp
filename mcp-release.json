@@ -1,6 +1,6 @@
 {
-  "sourceDigest": "b57303e0cd61fe54e528220f08ea72b21eeb968dafc5bc9fa64d3320dc2c79d1",
-  "contractDigest": "2343d0b237cf02596b23ee8ac8c67a9232df0efb2cd530f61fceac97b4d330db",
+  "sourceDigest": "60341ee6095ab7656e899ec4e0f9fe7ba3fce9e6c0dc887e8fba0f59e6cff82d",
+  "contractDigest": "a37210a170fd55b1847649e2e886a3828905f24f6f2924d52468f644ed030d88",
   "files": {
     ".antigravity-plugin/plugin.json": "df4e05b9ba6e1d98f785f62649b1580bceaa45b08dae358e1ae8e9cedd4dbca1",
     ".github/workflows/check.yml": "77d0c3a7d3d471fb73a6e15bf3d7fcccaae8be5cab3567295e664811105dc240",
@@ -26,6 +26,6 @@
     "skills/update/SKILL.md": "531e5d7079ce767b6f6202d68d3aaa8b502f0d2b29929b09d5d0cba4e676ba8d",
     "tests/distribution.test.ts": "5624558066997be7cbea7e56a2b497fe7696ba0bc893fa72628e1b6bb3b95044",
     "tests/package.test.ts": "42a75cfbfcb0035390ce432e61c0cc6872dbeb37fe22eb744e77314d9c75641f",
-    "mcp-contract.json": "1f882e2fbcab72e9abc6e502c007eaf0ef0cee0e7bc2cec5bde503c26275b89e"
+    "mcp-contract.json": "655163ab802725803eebab652a7271f84df79047c18e95c334435da0dc3cf4cd"
   }
 }
