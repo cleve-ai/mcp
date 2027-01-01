@@ -88,6 +88,10 @@ With Bun installed, run `bun test`. These checks validate the local package and 
 
 The public integration repository is [cleve-ai/mcp](https://github.com/cleve-ai/mcp). No Cursor Marketplace submission has been made for this package, and authenticated testing inside Cursor remains outstanding. Do not add reviewer credentials, private workspace data, or secure credential-sharing links to this repository. Publishing these files does not deploy or change the hosted MCP server.
 
+## Credits
+
+Cleve's side pane for Antigravity started from [Cleve for Antigravity](https://github.com/arterialist/cleve-antigravity-plugin) by [Andrew (@arterialist)](https://github.com/arterialist), used under its MIT license.
+
 ## License
 
 The integration configuration, skills, documentation, and tests are licensed under [MIT](LICENSE). Cleve's logos and other files under `assets/` are excluded; no trademark rights are granted. The hosted Cleve service and its backend are not licensed by this repository. See [license scope](LICENSE-SCOPE.md) for the boundaries.

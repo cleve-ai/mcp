@@ -943,7 +943,7 @@
             }
           },
           "changeViews": {
-            "description": "Changes to views, each found by its current name. Each setting given replaces the one it had; the rest stay",
+            "description": "Changes to views, each found by its current name, with the same settings as addViews. Each setting given replaces the one it had; the rest stay",
             "type": "array",
             "items": {
               "type": "object",
@@ -956,7 +956,6 @@
                   "type": "string"
                 },
                 "groupBy": {
-                  "description": "Board: the select or status its columns come from. Table: the one its rows are grouped by, null for none. Calendar: the one docs take their colours from, null for none",
                   "anyOf": [
                     {
                       "type": "string"
@@ -967,18 +966,15 @@
                   ]
                 },
                 "dateProperty": {
-                  "description": "Calendar: the date property docs are placed by",
                   "type": "string"
                 },
                 "filters": {
-                  "description": "Only docs matching all of these show. [] for no filters",
                   "type": "array",
                   "items": {
                     "type": "object",
                     "properties": {
                       "property": {
-                        "type": "string",
-                        "description": "A property's name, or Title. A read takes Created time, Created by, Last edited time, Last edited by in any database; a view needs them added as properties first"
+                        "type": "string"
                       },
                       "operator": {
                         "type": "string",
@@ -994,11 +990,9 @@
                           "gte",
                           "between",
                           "within"
-                        ],
-                        "description": "Text and URL: contains, is, isNot. Select, status, multiSelect, person: is, isNot. Checkbox: is. Number: is, isNot, lt, lte, gt, gte. Date: is, lt (before), lte, gt (after), gte, between, within. All but checkbox: isEmpty, isNotEmpty"
+                        ]
                       },
                       "value": {
-                        "description": "What to compare with. A date is a day (YYYY-MM-DD), which matches any time on it, or today, tomorrow, yesterday, oneWeekAgo, oneWeekFromNow, oneMonthAgo, oneMonthFromNow; within takes thisWeek, lastWeek, nextWeek, thisMonth, lastMonth, nextMonth, past7Days, next7Days, past30Days, next30Days. A person can be me: in a view, whoever is looking at it. Leave out for isEmpty and isNotEmpty",
                         "anyOf": [
                           {
                             "type": "string"
@@ -1012,7 +1006,6 @@
                         ]
                       },
                       "endValue": {
-                        "description": "between: the last day",
                         "type": "string"
                       }
                     },
@@ -1023,14 +1016,12 @@
                   }
                 },
                 "sorts": {
-                  "description": "The order docs show in, ties settled by the next",
                   "type": "array",
                   "items": {
                     "type": "object",
                     "properties": {
                       "property": {
-                        "type": "string",
-                        "description": "A property's name, or Title. A read takes Created time, Created by, Last edited time, Last edited by in any database; a view needs them added as properties first"
+                        "type": "string"
                       },
                       "direction": {
                         "type": "string",
@@ -1047,7 +1038,6 @@
                   }
                 },
                 "properties": {
-                  "description": "The properties it shows, in order. null for all",
                   "anyOf": [
                     {
                       "type": "array",

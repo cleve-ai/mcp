@@ -1,13 +1,13 @@
 {
-  "sourceDigest": "60341ee6095ab7656e899ec4e0f9fe7ba3fce9e6c0dc887e8fba0f59e6cff82d",
-  "contractDigest": "a37210a170fd55b1847649e2e886a3828905f24f6f2924d52468f644ed030d88",
+  "sourceDigest": "5c931a92bd8f3a2ad66c87f43d90d2e3ecc10ad37bb262f65bdfe97a2c4bad41",
+  "contractDigest": "d7ae4e9dfe353f6046b0fe16732fa03c136297579c703f5b80d1249e53e17bb1",
   "files": {
     ".antigravity-plugin/plugin.json": "df4e05b9ba6e1d98f785f62649b1580bceaa45b08dae358e1ae8e9cedd4dbca1",
     ".github/workflows/check.yml": "77d0c3a7d3d471fb73a6e15bf3d7fcccaae8be5cab3567295e664811105dc240",
     ".gitignore": "15874d6bd47addb61d02a1db63b486640ea7b92947888d9d5b30b7e5f8e3be36",
     "LICENSE": "d623b697c532f5c70223f9c22ab3207059e01c16677e0579f9951e26851a9c28",
     "LICENSE-SCOPE.md": "9ab1f993dbb55fca694365ad99baea78f9fac5c0607abffb4c047abf0b69173b",
-    "README.md": "e86b8d9a79460f14374af8d58d6dd8268f6a30a836ce9eb9f3659c62346e17f9",
+    "README.md": "b78f690248395a69509e7b8f59914d1a7ac9650431bec1b7a960ad554a5fb4a3",
     "assets/cleve-icon-square-white.png": "231e30cc739fa6eeaf0b7a2e64a6ba1c55c625c8698584a3e3a550285b74d841",
     "assets/cleve-icon-square-white.svg": "6606f0a8dfd058c617680dcd72b56f08a6ae74fe3d01d5b8eafcb6fce447a1b6",
     "assets/cleve-icon-square.svg": "f483485c5340665233e5553b4f16a004ed11e03f889d9e5b6c428942c146ccc7",
@@ -26,6 +26,6 @@
     "skills/update/SKILL.md": "531e5d7079ce767b6f6202d68d3aaa8b502f0d2b29929b09d5d0cba4e676ba8d",
     "tests/distribution.test.ts": "5624558066997be7cbea7e56a2b497fe7696ba0bc893fa72628e1b6bb3b95044",
     "tests/package.test.ts": "42a75cfbfcb0035390ce432e61c0cc6872dbeb37fe22eb744e77314d9c75641f",
-    "mcp-contract.json": "655163ab802725803eebab652a7271f84df79047c18e95c334435da0dc3cf4cd"
+    "mcp-contract.json": "33353abebe9316c94245e6fceabb93a654ca3ecb41a726ea290a9eade8c3e4bf"
   }
 }
